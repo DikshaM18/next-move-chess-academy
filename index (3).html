@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Move Chess Academy | Live Online Chess Coaching</title>
+<meta name="description" content="100% live online chess coaching: 1-on-1 private mentorship and 1:6 micro-batches for scholastic and tournament players.">
+<meta property="og:title" content="Next Move Chess Academy | Live Online Chess Coaching">
+<meta property="og:description" content="100% live interactive chess training: 1-on-1 mentorship and 1:6 small groups.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1040;--board-l:#efe8fb;--board-d:#7c5cd6;--gold:#f6b93b;--violet:#7c5cd6;--coral:#ff7a59;--paper:#faf7ff;--text:#241b3d;--muted:#5f5a78}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 "Source Sans 3",system-ui,sans-serif;color:var(--text);background:var(--paper)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{background:radial-gradient(circle at 80% 15%,#4a2cb0 0,#1a1040 55%,#120a30 100%);color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px;flex-wrap:wrap}
+.logo{font:800 1.15rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;padding:0}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 72px}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800}
+.hero p{margin:20px 0 28px;color:#d8d0f0;max-width:46ch}
+.btn{display:inline-block;background:linear-gradient(135deg,#ffd166,#f6b93b);box-shadow:0 6px 18px rgba(246,185,59,.35);color:var(--ink);font-weight:700;padding:14px 26px;border-radius:6px;text-decoration:none;border:0;font-size:1rem;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #7a68c8;box-shadow:none;margin-left:10px}
+#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:6px solid #0f0826;border-radius:6px;box-shadow:0 24px 50px rgba(0,0,0,.45);max-width:440px;width:100%;justify-self:center}
+#board div{display:grid;place-items:center;font-size:clamp(1.4rem,4.4vw,2.5rem);line-height:1}
+#board .l{background:var(--board-l)}#board .d{background:var(--board-d)}
+#board .w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 2px #000}#board .b{color:#101828}
+#board .hl{box-shadow:inset 0 0 0 4px var(--gold)}
+.cap{color:#b8aee0;font-size:.85rem;text-align:center;margin-top:10px}
+section{padding:72px 0}
+section h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:12px}section h2::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--violet));margin-top:10px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:36px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.plan{background:#fff;border:2px solid #e2d9f7;border-top:6px solid var(--violet);border-radius:10px;padding:32px;box-shadow:0 10px 30px rgba(60,35,140,.08)}
+.plan.feat{background:linear-gradient(160deg,#35208a,#1a1040);border-color:#1a1040;border-top-color:var(--gold);color:#efeaff}.plan.feat h3{color:#fff}.plan.feat .tag{color:#cdbff5}
+.plan h3{font-size:1.5rem;margin-bottom:6px}
+.plan .tag{color:var(--muted);margin-bottom:16px}
+.plan ul{padding-left:20px}.plan li{margin:6px 0}
+.alt{background:#f0eafc;border-block:1px solid #e0d5f8}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.levels div{background:#fff;border-left:5px solid var(--violet);border-radius:8px;padding:16px;box-shadow:0 6px 18px rgba(60,35,140,.07)}.levels div:nth-child(1){border-color:var(--gold)}.levels div:nth-child(3){border-color:var(--coral)}.levels div:nth-child(4){border-color:var(--ink)}
+.levels h3{font-size:1.1rem;margin-bottom:4px}
+.levels p{font-size:.95rem;color:var(--muted)}
+ol.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+ol.steps li{counter-increment:s}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7c5cd6,#4a2cb0);color:#fff;font:700 1.1rem "Bricolage Grotesque",sans-serif;margin-bottom:12px}
+ol.steps h3{font-size:1.15rem;margin-bottom:4px}
+details{border-bottom:1px solid #d9cff2;padding:16px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:8px;color:var(--muted)}
+form{display:grid;gap:14px;max-width:520px}
+label{font-weight:600;font-size:.95rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px;border:2px solid #cfc3ee;border-radius:6px;background:#fff}
+.contact{background:linear-gradient(135deg,#1a1040,#3b2390)}
+.contact h2{color:#fff}.contact .lead{color:#d8d0f0}.contact label{color:#fff}
+footer{background:#0f0826;color:#a79bd0;padding:28px 0;font-size:.9rem}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;background:#25d366;color:#0b2e17;font-weight:700;text-decoration:none;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.wa-float:hover{background:#3be27c}
+.wa-float svg{width:26px;height:26px}
+.social{display:flex;gap:14px;list-style:none;padding:0}
+.social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid #4b3d8a;color:#d8d0f0}
+.social a:hover{border-color:var(--gold);color:var(--gold)}
+.social svg{width:20px;height:20px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.wa-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#fff;font-weight:600}
+.bot-btn{position:fixed;left:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7c5cd6,#4a2cb0);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 1rem "Source Sans 3",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.bot-btn:hover{filter:brightness(1.1)}
+.bot{position:fixed;left:20px;bottom:84px;z-index:60;width:360px;max-width:calc(100vw - 40px);height:480px;max-height:calc(100vh - 110px);display:none;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(20,10,60,.4);overflow:hidden}
+.bot.open{display:flex}
+.bot-h{background:linear-gradient(135deg,#35208a,#1a1040);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.bot-h button{background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#faf7ff}
+.m{max-width:85%;padding:10px 13px;border-radius:12px;font-size:.95rem;line-height:1.45}
+.m.b{background:#fff;border:1px solid #e2d9f7;align-self:flex-start}
+.m.u{background:var(--violet);color:#fff;align-self:flex-end}
+.qr{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.qr button{border:2px solid var(--violet);background:#fff;color:#35208a;border-radius:999px;padding:6px 14px;font:600 .9rem "Source Sans 3",sans-serif;cursor:pointer}
+.qr button:hover{background:var(--violet);color:#fff}
+.bot form{display:flex;gap:8px;padding:10px;border-top:1px solid #e2d9f7;background:#fff;max-width:none}
+.bot input{flex:1;min-width:0;padding:10px}
+.bot form .btn{padding:10px 16px}
+.topbar{font-size:.85rem;color:#d8d0f0;padding:8px 0;border-bottom:1px solid #3a2a80;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topbar b{color:#fff}.dot{width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block}
+.ticks{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:#d8d0f0;font-size:.9rem}
+.ticks li::before{content:"✓ ";color:#34d399;font-weight:700}
+.plan{position:relative}.badge{position:absolute;top:-14px;right:20px;background:var(--gold);color:var(--ink);font:700 .75rem "Source Sans 3",sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:4px 12px;border-radius:999px}
+.lvl{font:700 .78rem "Source Sans 3",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--violet)}
+.levels em{display:block;font-style:normal;font-weight:600;font-size:.85rem;color:var(--ink);margin-top:10px}
+.pill{display:inline-block;background:#f0eafc;color:#35208a;font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+@media(max-width:480px){.bot-btn span{display:none}.bot-btn{padding:13px}}
+@media(max-width:480px){.wa-float span{display:none}.wa-float{padding:13px}}
+@media(max-width:820px){.hero,.two,ol.steps{grid-template-columns:1fr}.levels{grid-template-columns:1fr 1fr}.btn.ghost{margin:12px 0 0}}
+@media(max-width:480px){.levels{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar"><span class="dot"></span><b>100% live interactive online chess academy</b><span>• Global time zones supported</span></div>
+    <nav>
+      <a class="logo" href="#top">♞ Next Move Chess Academy</a>
+      <ul>
+        <li><a href="#programs">Coaching tracks</a></li>
+        <li><a href="#levels">Curriculum</a></li>
+        <li><a href="#platform">Live platform</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#book">Book assessment</a></li>
+      </ul>
+    </nav>
+    <div class="hero" id="top">
+      <div>
+        <h1>Elite chess mentorship, taught live on your screen.</h1>
+        <p>Build sharper calculation and decision-making from anywhere. Choose focused 1-on-1 private mentorship or a micro-batch of at most six students, both with a structured curriculum.</p>
+        <a class="btn" href="#book">Book a free live assessment</a><a class="btn ghost" href="#programs">Compare formats</a>
+        <ul class="ticks"><li>No pre-recorded videos</li><li>Strict 1:6 student cap</li><li>Personalised PGN studies</li></ul>
+      </div>
+      <div>
+        <div id="board" role="img" aria-label="Chess board showing a checkmate in one position"></div>
+        <p class="cap">White to move. Can you find mate in one?</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="programs">
+  <div class="wrap">
+    <h2>Choose your training track</h2>
+    <p class="lead">Both options are taught 100% live on interactive digital boards.</p>
+    <div class="two">
+      <article class="plan feat">
+        <span class="badge">Best for tournament players</span>
+        <h3>1-on-1 Private Mentorship</h3>
+        <p class="tag">Full personal attention on your own games, mindset and openings.</p>
+        <ul>
+          <li>A dedicated coach focused on one student</li>
+          <li>Custom PGN opening repertoires (1.e4, 1.d4 and defences)</li>
+          <li>Flexible day and time slots across global time zones</li>
+          <li>Detailed tournament game reviews and engine blunder checks</li>
+        </ul>
+        <p style="margin-top:22px"><a class="btn" href="#book" data-track="1-on-1 Private Mentorship">Enroll in 1-on-1 mentorship</a></p>
+      </article>
+      <article class="plan">
+        <h3>1:6 Interactive Micro-Batches</h3>
+        <p class="tag">Structured learning with peers at your exact skill bracket.</p>
+        <ul>
+          <li>A firm limit of six students per session</li>
+          <li>Group tactical problem-solving exercises</li>
+          <li>Coached practice matches against batch-mates every week</li>
+          <li>Weekly curriculum covering openings, middlegames and endgames</li>
+        </ul>
+        <p style="margin-top:22px"><a class="btn" href="#book" data-track="1:6 Micro-Group Batch">Join a 1:6 batch</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="levels" class="alt">
+  <div class="wrap">
+    <h2>Progressive stages of mastery</h2>
+    <p class="lead">Your coach places you at the right stage during the free assessment.</p>
+    <div class="levels">
+      <div><span class="lvl">Level 1 · Beginner</span><h3>Tactical Foundations</h3><p>Board vision, notation, piece values, basic checkmates, pins, forks and double attacks.</p><em>Live interactive board drills</em></div>
+      <div><span class="lvl">Level 2 · Intermediate</span><h3>Strategic Execution</h3><p>Pawn structures, open files, outposts, deflection sacrifices and core rook endgames.</p><em>Lucena and Philidor endgame drill sets</em></div>
+      <div><span class="lvl">Level 3 · Advanced</span><h3>Tournament Mastery</h3><p>Prophylaxis, candidate moves, tricky minor-piece endings and opening preparation.</p><em>Classical time-control tournament prep</em></div>
+    </div>
+  </div>
+</section>
+
+<section id="platform">
+  <div class="wrap">
+    <h2>Our live platform</h2>
+    <p class="lead">Everything you need to learn actively, not just watch.</p>
+    <div class="levels">
+      <div><h3>Interactive cloud boards</h3><p>Students solve exercises live on screen, with each move checked straight away.</p></div>
+      <div><h3>Permanent PGN library</h3><p>Every lesson, opening drill and coached game is saved in the student's own cloud study for revision.</p></div>
+      <div><h3>Flexible time slots</h3><p>Early morning, evening and weekend sessions for IST, EST, PST and Gulf time zones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <p class="lead">Can't find your answer? Message us on WhatsApp.</p>
+    <details><summary>How are the live online classes conducted?</summary><p>Each session runs live on a secure video link with an interactive board. Students calculate, play drill positions and get coaching feedback move by move.</p></details>
+    <details><summary>What is the difference between 1-on-1 mentorship and 1:6 batches?</summary><p>1-on-1 mentorship is fully personal, with openings built around the student's tournament schedule and games analysed individually. In a 1:6 batch, peers solve tactics together and play coached practice games.</p></details>
+    <details><summary>Which time zones do you support?</summary><p>We teach students in India (IST), North America (EST, CST, PST), the Middle East (GST) and the UK and Europe, with weekday and weekend slots.</p></details>
+    <details><summary>What equipment do we need to join?</summary><p>A desktop, laptop or tablet with reliable internet and a working microphone. A physical chess set at home is a helpful extra.</p></details>
+  </div>
+</section>
+
+<section id="book" class="contact">
+  <div class="wrap">
+    <span class="pill">Free 40-minute live assessment</span>
+    <h2>Schedule your session</h2>
+    <p class="lead">Our coach will assess the student's tactical vision and calculation, then recommend a development plan.</p>
+    <form id="trial">
+      <label>Parent / guardian name<input name="Parent_Name" required placeholder="e.g. Anand Kumar"></label>
+      <div class="row">
+        <label>Student name<input name="Student_Name" required placeholder="e.g. Aryan"></label>
+        <label>Student age<input name="Student_Age" type="number" min="4" max="75" required placeholder="e.g. 8"></label>
+      </div>
+      <div class="row">
+        <label>WhatsApp / phone<input name="Phone_Number" type="tel" required placeholder="+91 98765 43210"></label>
+        <label>Preferred track
+          <select name="Coaching_Track"><option>1-on-1 Private Mentorship</option><option>1:6 Micro-Group Batch</option><option>Flexible / Need Guidance</option></select>
+        </label>
+      </div>
+      <label>Current chess experience
+        <select name="Skill_Level"><option>Beginner (knows piece moves)</option><option>Intermediate (plays online chess)</option><option>Advanced / Tournament Player</option></select>
+      </label>
+      <button class="btn" type="submit">Submit assessment request</button>
+    </form>
+    <a class="wa-link" href="https://wa.me/911234567890?text=Hi%2C%20I%27d%20like%20to%20inquire%20about%20online%20chess%20classes." target="_blank" rel="noopener">Prefer to chat? Message us on WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Next Move Chess Academy. 100% live interactive online instruction.</div>
+    <ul class="social">
+      <li><a href="https://instagram.com/YOUR_INSTAGRAM" target="_blank" rel="noopener" aria-label="Visit us on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a href="https://facebook.com/YOUR_FACEBOOK" target="_blank" rel="noopener" aria-label="Visit us on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a></li>
+      <li><a href="https://wa.me/911234567890" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .7a4 4 0 0 1-2-2l.7-1-1-2z" fill="currentColor" stroke="none"/></svg></a></li>
+    </ul>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/911234567890?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20assessment." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .7a4 4 0 0 1-2-2l.7-1-1-2z" fill="currentColor" stroke="none"/></svg>
+  <span>Chat on WhatsApp</span>
+</a>
+<button class="bot-btn" id="botBtn" aria-expanded="false" aria-controls="bot">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>
+  <span>Ask us</span>
+</button>
+<div class="bot" id="bot" role="dialog" aria-label="Chess academy assistant">
+  <div class="bot-h"><span>♞ Chess Assistant</span><button id="botClose" aria-label="Close chat">×</button></div>
+  <div id="log" aria-live="polite"></div>
+  <form id="botForm"><input id="botIn" placeholder="Type here…" aria-label="Your message" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+</div>
+
+<script>
+// Board: position is a FEN-style string (white queen on h7 protected... mate on h7 pattern)
+var fen="6k1/5ppp/8/8/8/8/5PPP/3Q2K1".split("/");
+var sym={K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};
+var board=document.getElementById("board"),html="";
+for(var r=0;r<8;r++){
+  var c=0,row=fen[r];
+  for(var i=0;i<row.length;i++){
+    var ch=row[i];
+    if(/\d/.test(ch)){for(var k=0;k<+ch;k++){html+=sq(r,c++,"")}}
+    else{html+=sq(r,c++,ch)}
+  }
+}
+function sq(r,c,p){
+  var cls=(r+c)%2?"d":"l",piece="";
+  if(p){var white=p===p.toUpperCase();piece='<span class="'+(white?"w":"b")+'">'+sym[p.toUpperCase()]+'</span>'}
+  if(r===7&&c===3)cls+=" hl";
+  return '<div class="'+cls+'">'+piece+'</div>';
+}
+board.innerHTML=html;
+document.getElementById("yr").textContent=new Date().getFullYear();
+document.querySelectorAll("[data-track]").forEach(function(a){a.addEventListener("click",function(){document.querySelector("[name=Coaching_Track]").value=a.dataset.track})});
+
+// Trial form opens an email. Replace the address below with your own.
+document.getElementById("trial").addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=new FormData(e.target),body="";
+  f.forEach(function(v,k){body+=k+": "+v+"\n"});
+  location.href="mailto:you@example.com?subject="+encodeURIComponent("New student assessment request")+"&body="+encodeURIComponent(body);
+});
+</script>
+<script>
+(function(){
+// ---- SETTINGS: edit these ----
+var WA="911234567890";   // your WhatsApp number (country code first, no + or spaces)
+var LEAD_URL="";         // paste your Google Apps Script web app URL here to save leads to a sheet
+// ------------------------------
+var panel=document.getElementById("bot"),btn=document.getElementById("botBtn"),log=document.getElementById("log"),
+    form=document.getElementById("botForm"),inp=document.getElementById("botIn"),lead={},step=null,started=false;
+function add(t,c){var d=document.createElement("div");d.className="m "+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function clearQR(){var q=log.querySelector(".qr");if(q)q.remove()}
+function opts(list){clearQR();var w=document.createElement("div");w.className="qr";
+  list.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o[0];
+    b.onclick=function(){clearQR();add(o[0],"u");o[1]()};w.appendChild(b)});
+  log.appendChild(w);log.scrollTop=log.scrollHeight}
+function waLink(msg){return "https://wa.me/"+WA+"?text="+encodeURIComponent(msg)}
+function openWA(msg){window.open(waLink(msg),"_blank","noopener")}
+function menu(){opts([["Book a free assessment",startLead],["Programs",function(){say("We offer 1-on-1 Private Mentorship and 1:6 Interactive Micro-Batches (never more than six students). Everything is taught 100% live online.")}],
+  ["Fees",function(){say("Fees depend on the track and level. Book a free 40-minute assessment and your coach will share the details.")}],
+  ["Time zones",function(){say("We teach students in India (IST), North America (EST, CST, PST), the Middle East (GST) and the UK and Europe, with weekday and weekend slots.")}],
+  ["What do I need?",function(){say("A desktop, laptop or tablet with reliable internet and a working microphone. A physical chess set at home is a helpful extra.")}],
+  ["Chat on WhatsApp",function(){openWA("Hi, I have a question about chess classes.");say("I opened WhatsApp for you. Anything else?")}]])}
+function say(t){add(t,"b");menu()}
+function ask(q,key,check,next){add(q,"b");step={key:key,check:check,next:next};inp.focus()}
+function startLead(){lead={};
+  ask("Great! Let's book the free 40-minute live assessment. What is the student's name?","name",function(v){return v.length<2?"Please enter a name.":""},function(){
+  ask("How old is "+lead.name+"?","age",function(v){var n=+v;return(n>=4&&n<=99)?"":"Please enter an age between 4 and 99."},function(){
+  add("What is the current level?","b");choices(["Beginner","Intermediate","Advanced / Tournament"])})})}
+function choices(list){opts(list.map(function(l){return [l,function(){choice(l)}]}))}
+function choice(label){
+  if(!lead.level){lead.level=label;add("Which format do you prefer?","b");choices(["1-on-1 Private Mentorship","1:6 Micro-Group Batch","Flexible / Need Guidance"])}
+  else{lead.format=label;
+    ask("Last step: your phone number or email, so our coach can reach you. We only use it to contact you about classes.","contact",function(v){
+      var ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)||v.replace(/\D/g,"").length>=8;return ok?"":"Please enter a valid phone number or email."},finish)}}
+function finish(){
+  lead.time=new Date().toISOString();lead.page=location.href;
+  var msg="Hi, I'd like to book a free assessment.\nName: "+lead.name+"\nAge: "+lead.age+"\nLevel: "+lead.level+"\nFormat: "+lead.format+"\nContact: "+lead.contact;
+  if(LEAD_URL){
+    fetch(LEAD_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(lead)}).catch(function(){});
+    add("Thanks, "+lead.name+"! Your request is in and we will contact you within one day.","b");
+    opts([["Also message us on WhatsApp",function(){openWA(msg);say("Done! Anything else I can help with?")}],["No, that's all",function(){say("Great. See you at the board!")}]]);
+  }else{
+    add("Thanks, "+lead.name+"! Tap below to send these details to us on WhatsApp and we will confirm your slot.","b");
+    opts([["Send on WhatsApp",function(){openWA(msg);say("Done! Anything else I can help with?")}]]);
+  }
+  lead={}}
+form.addEventListener("submit",function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;
+  if(!step){add(v,"u");inp.value="";say("Thanks for your message! Pick an option, or chat with us on WhatsApp.");return}
+  var err=step.check(v);if(err){add(err,"b");return}
+  add(v,"u");inp.value="";lead[step.key]=v;var n=step.next;step=null;n()});
+function toggle(open){panel.classList.toggle("open",open);btn.setAttribute("aria-expanded",open);
+  if(open){if(!started){started=true;add("Hi! I'm the academy assistant. How can I help?","b");menu()}inp.focus()}else{btn.focus()}}
+btn.onclick=function(){toggle(!panel.classList.contains("open"))};
+document.getElementById("botClose").onclick=function(){toggle(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.classList.contains("open"))toggle(false)});
+})();
+</script>
+</body>
+</html>
